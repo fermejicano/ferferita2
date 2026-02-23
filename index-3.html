@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<meta name="theme-color" content="#0f0f13">
+<title>Hábitos Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================
+   VARIABLES & RESET
+========================================== */
+:root {
+  --bg: #0f0f13;
+  --bg2: #16161d;
+  --bg3: #1e1e28;
+  --card: #1a1a24;
+  --card2: #21212e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --gold: #c9a84c;
+  --gold2: #e8c96b;
+  --accent: #7b68ee;
+  --accent2: #9b8fff;
+  --green: #4ade80;
+  --green2: #22c55e;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --orange: #fb923c;
+  --purple: #a78bfa;
+  --text: #f0f0f5;
+  --text2: #a0a0b5;
+  --text3: #6b6b85;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
+  --transition: 200ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: 350ms cubic-bezier(0.4,0,0.2,1);
+  --font: 'Poppins', 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:#0a0a0f;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:0;
+  overflow-x:hidden;
+}
+button{font-family:var(--font);cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:var(--font)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::-webkit-scrollbar{width:0;background:transparent}
+
+/* ==========================================
+   PHONE SHELL
+========================================== */
+.phone-shell{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  background:var(--bg);
+  position:relative;
+  overflow-x:hidden;
+  overflow-y:auto;
+  box-shadow:0 0 80px rgba(0,0,0,0.8);
+}
+@media(min-width:480px){
+  body{align-items:center;padding:20px 0;background:#060609}
+  .phone-shell{
+    min-height:calc(100vh - 40px);
+    max-height:900px;
+    border-radius:44px;
+    overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 30px 80px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+}
+
+.phone-inner{
+  padding:0 0 120px;
+  overflow-y:auto;
+  height:100%;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ==========================================
+   STATUS BAR
+========================================== */
+.status-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 28px 0;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  color:var(--text2);
+}
+.status-time{font-size:15px;font-weight:700;color:var(--text)}
+
+/* ==========================================
+   HEADER / KPIs
+========================================== */
+.header{
+  padding:16px 20px 20px;
+  position:relative;
+}
+.header-week{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  margin-bottom:4px;
+}
+.header-title{
+  font-size:28px;
+  font-weight:800;
+  color:var(--text);
+  letter-spacing:-0.5px;
+  margin-bottom:16px;
+}
+.header-title span{color:var(--gold)}
+
+.kpi-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+.kpi-card{
+  background:var(--card);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  padding:12px 12px 10px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.kpi-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  opacity:0;
+  transition:opacity var(--transition);
+}
+.kpi-card.active::before{opacity:1}
+.kpi-val{
+  font-size:22px;
+  font-weight:800;
+  color:var(--text);
+  letter-spacing:-0.5px;
+  line-height:1;
+}
+.kpi-label{
+  font-size:10px;
+  font-weight:500;
+  color:var(--text3);
+  margin-top:3px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+
+/* XP / Nivel */
+.xp-bar-wrap{
+  background:var(--card);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.xp-level-badge{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;
+  flex-shrink:0;
+  box-shadow:0 2px 10px rgba(201,168,76,0.4);
+}
+.xp-info{flex:1}
+.xp-label{font-size:11px;font-weight:500;color:var(--text3);margin-bottom:5px;letter-spacing:0.04em;text-transform:uppercase}
+.xp-bar{
+  height:6px;
+  background:var(--bg3);
+  border-radius:99px;
+  overflow:hidden;
+}
+.xp-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  border-radius:99px;
+  transition:width 600ms cubic-bezier(0.4,0,0.2,1);
+}
+.xp-text{font-size:12px;font-weight:600;color:var(--gold);flex-shrink:0}
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+.section{padding:0 20px;margin-bottom:8px}
+.section-title{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.section-title span{color:var(--text3)}
+
+/* ==========================================
+   CARDS BASE
+========================================== */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:18px;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+.card:active{transform:scale(0.99);box-shadow:var(--shadow)}
+.card-title{
+  font-size:11px;
+  font-weight:700;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ==========================================
+   ÁNGELUS BANNER
+========================================== */
+.angelus-banner{
+  margin:0 20px 12px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(123,104,238,0.1));
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;
+  display:flex;align-items:center;gap:10px;
+  animation:pulseGlow 2s ease-in-out infinite;
+}
+.angelus-banner.hidden{display:none}
+.angelus-icon{font-size:20px}
+.angelus-text{flex:1}
+.angelus-text b{font-size:13px;font-weight:700;color:var(--gold);display:block}
+.angelus-text small{font-size:11px;color:var(--text2)}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.15)}
+  50%{box-shadow:0 0 12px 2px rgba(201,168,76,0.2)}
+}
+
+/* ==========================================
+   ESPIRITUAL CARD (DESTACADA)
+========================================== */
+.spiritual-card{
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  border:1px solid rgba(123,104,238,0.25);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+}
+.spiritual-card::before{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(123,104,238,0.2),transparent 70%);
+  pointer-events:none;
+}
+.spiritual-label{
+  font-size:11px;
+  font-weight:700;
+  color:var(--accent2);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.spiritual-name{
+  font-size:16px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:14px;
+}
+
+/* Segmented control iOS style */
+.segmented{
+  display:flex;
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;
+  padding:2px;
+  gap:2px;
+  margin-bottom:14px;
+}
+.seg-btn{
+  flex:1;
+  padding:8px 0;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text2);
+  transition:all var(--transition);
+  text-align:center;
+}
+.seg-btn.active{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 2px 8px rgba(123,104,238,0.4);
+}
+.spiritual-check{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.spiritual-streak{font-size:12px;color:var(--text3);font-weight:500}
+.spiritual-streak span{color:var(--gold);font-weight:700}
+
+/* ==========================================
+   HABIT ITEM
+========================================== */
+.habit-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  position:relative;
+  transition:opacity var(--transition);
+  -webkit-user-select:none;user-select:none;
+}
+.habit-item:last-child{border-bottom:none}
+.habit-item:active{opacity:0.7}
+.habit-check{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+.habit-check.done{
+  background:var(--green2);
+  border-color:var(--green2);
+  animation:checkBounce 300ms cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes checkBounce{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.3)}
+  70%{transform:scale(0.9)}
+  100%{transform:scale(1)}
+}
+.habit-check.done svg{opacity:1}
+.habit-check svg{
+  width:14px;height:14px;
+  stroke:#fff;stroke-width:2.5;fill:none;
+  opacity:0;
+  transition:opacity var(--transition);
+}
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  transform:scale(0);
+  animation:ripple 400ms linear;
+  background:rgba(255,255,255,0.3);
+}
+@keyframes ripple{
+  to{transform:scale(4);opacity:0}
+}
+.habit-info{flex:1;min-width:0}
+.habit-name{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.habit-meta{font-size:11px;color:var(--text3);margin-top:1px;display:flex;gap:8px;align-items:center}
+.habit-streak{
+  display:flex;align-items:center;gap:3px;
+  font-size:11px;color:var(--gold);font-weight:600;
+}
+.habit-progress{
+  margin-top:6px;
+  height:3px;
+  background:var(--bg3);
+  border-radius:99px;
+  overflow:hidden;
+}
+.habit-progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--green));
+  border-radius:99px;
+  transition:width 400ms ease;
+}
+.habit-arrow{
+  color:var(--text3);
+  font-size:12px;
+  flex-shrink:0;
+}
+
+/* ==========================================
+   QUOTE CARD
+========================================== */
+.quote-card{
+  background:linear-gradient(135deg,#1c1c28,#141420);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:var(--radius);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+.quote-card::before{
+  content:'"';
+  position:absolute;
+  top:-10px;left:12px;
+  font-size:100px;
+  color:rgba(201,168,76,0.08);
+  font-family:Georgia,serif;
+  line-height:1;
+  pointer-events:none;
+}
+.quote-text{
+  font-size:15px;
+  font-weight:500;
+  color:var(--text);
+  line-height:1.6;
+  font-style:italic;
+  margin-bottom:12px;
+  position:relative;z-index:1;
+}
+.quote-author{
+  font-size:12px;
+  font-weight:700;
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.quote-btn{
+  position:absolute;
+  top:14px;right:14px;
+  width:30px;height:30px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  transition:all var(--transition);
+}
+.quote-btn:active{transform:scale(0.9);background:rgba(255,255,255,0.1)}
+
+/* ==========================================
+   AUTOMATION CARD
+========================================== */
+.auto-card{
+  background:linear-gradient(135deg,#1a2020,#121a1a);
+  border:1px solid rgba(74,222,128,0.1);
+  border-radius:var(--radius);
+  padding:18px;
+}
+.auto-item{
+  display:flex;
+  gap:12px;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  align-items:flex-start;
+}
+.auto-item:last-child{border-bottom:none;padding-bottom:0}
+.auto-num{
+  width:20px;height:20px;
+  border-radius:50%;
+  background:rgba(74,222,128,0.15);
+  color:var(--green);
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.auto-text{font-size:13px;font-weight:500;color:var(--text2);line-height:1.5}
+.auto-refresh{
+  width:100%;
+  margin-top:14px;
+  padding:9px;
+  border-radius:var(--radius-sm);
+  background:rgba(74,222,128,0.08);
+  border:1px solid rgba(74,222,128,0.15);
+  font-size:12px;font-weight:600;
+  color:var(--green);
+  text-align:center;
+  transition:all var(--transition);
+}
+.auto-refresh:active{background:rgba(74,222,128,0.15);transform:scale(0.98)}
+
+/* ==========================================
+   EVANGELIO CARD
+========================================== */
+.evangelio-card{
+  background:linear-gradient(135deg,#1a1628,#120f1e);
+  border:1px solid rgba(167,139,250,0.15);
+  border-radius:var(--radius);
+  padding:18px;
+}
+.evangelio-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.evangelio-icon{font-size:22px}
+.evangelio-title-wrap{flex:1}
+.evangelio-title{font-size:14px;font-weight:700;color:var(--text);line-height:1.4}
+.evangelio-date{font-size:11px;color:var(--text3);margin-top:2px}
+.evangelio-status{font-size:11px;color:var(--text3);margin-bottom:12px;font-style:italic}
+.evangelio-status.error{color:var(--red)}
+.evangelio-btns{display:flex;gap:8px;flex-wrap:wrap}
+.evangelio-btn{
+  flex:1;
+  padding:9px 12px;
+  border-radius:var(--radius-sm);
+  font-size:12px;font-weight:600;
+  text-align:center;
+  transition:all var(--transition);
+  min-width:120px;
+}
+.evangelio-btn-primary{
+  background:rgba(167,139,250,0.15);
+  border:1px solid rgba(167,139,250,0.25);
+  color:var(--purple);
+}
+.evangelio-btn-secondary{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--text2);
+}
+.evangelio-btn:active{transform:scale(0.97)}
+
+/* ==========================================
+   WEEK CALENDAR
+========================================== */
+.week-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+.day-cell{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 4px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  cursor:pointer;
+  transition:all var(--transition);
+}
+.day-cell.today{border-color:var(--accent);background:rgba(123,104,238,0.1)}
+.day-cell.completed{border-color:var(--green2);background:rgba(74,222,128,0.08)}
+.day-cell:active{transform:scale(0.95)}
+.day-name{font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em}
+.day-num{font-size:14px;font-weight:800;color:var(--text)}
+.day-dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;min-height:6px}
+.day-dot{width:5px;height:5px;border-radius:50%;background:var(--text3)}
+.day-dot.done{background:var(--green2)}
+.day-dot.spiritual{background:var(--accent)}
+
+/* ==========================================
+   INSIGHTS
+========================================== */
+.insights-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.insight-card{
+  background:var(--card2);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+  padding:14px;
+}
+.insight-icon{font-size:20px;margin-bottom:6px}
+.insight-val{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+.insight-label{font-size:11px;color:var(--text3);font-weight:500;margin-top:2px}
+
+/* ==========================================
+   BADGES / TROFEOS
+========================================== */
+.badges-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.badge{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:12px 6px;
+  border-radius:var(--radius-sm);
+  background:var(--card2);
+  border:1px solid var(--border);
+  transition:all var(--transition);
+  cursor:default;
+  text-align:center;
+}
+.badge.unlocked{
+  border-color:rgba(201,168,76,0.3);
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(123,104,238,0.08));
+}
+.badge-icon{font-size:22px;filter:grayscale(1);opacity:0.3;transition:all var(--transition)}
+.badge.unlocked .badge-icon{filter:none;opacity:1}
+.badge-name{font-size:9px;font-weight:600;color:var(--text3);letter-spacing:0.02em;line-height:1.2}
+.badge.unlocked .badge-name{color:var(--gold)}
+
+/* ==========================================
+   CONSUMO
+========================================== */
+.consumo-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  margin-bottom:14px;
+}
+.consumo-day{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.consumo-day-label{font-size:9px;font-weight:600;color:var(--text3);text-transform:uppercase}
+.consumo-btns{display:flex;flex-direction:column;gap:2px}
+.consumo-btn{
+  width:32px;height:24px;
+  border-radius:6px;
+  font-size:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card2);
+  border:1px solid var(--border);
+  transition:all var(--transition);
+  cursor:pointer;
+}
+.consumo-btn.active-cerveza{background:rgba(251,146,60,0.2);border-color:rgba(251,146,60,0.4)}
+.consumo-btn.active-whisky{background:rgba(201,168,76,0.2);border-color:rgba(201,168,76,0.4)}
+.consumo-btn.active-nada{background:rgba(74,222,128,0.15);border-color:rgba(74,222,128,0.3)}
+.consumo-btn:active{transform:scale(0.9)}
+.consumo-summary{
+  display:flex;gap:12px;
+  padding:12px;
+  background:var(--card2);
+  border-radius:var(--radius-sm);
+  border:1px solid var(--border);
+}
+.consumo-sum-item{flex:1;text-align:center}
+.consumo-sum-val{font-size:18px;font-weight:800;color:var(--text)}
+.consumo-sum-label{font-size:10px;color:var(--text3);font-weight:500}
+
+/* ==========================================
+   NOTICIAS CRIPTO
+========================================== */
+.chips{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;
+  -webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  padding:6px 14px;
+  border-radius:99px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  font-size:12px;font-weight:600;
+  color:var(--text2);
+  white-space:nowrap;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:all var(--transition);
+}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:active{transform:scale(0.95)}
+.news-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:opacity var(--transition);
+}
+.news-item:last-child{border-bottom:none}
+.news-item:active{opacity:0.7}
+.news-tag{
+  font-size:10px;font-weight:700;color:var(--accent2);
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;
+}
+.news-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;margin-bottom:4px}
+.news-meta{font-size:11px;color:var(--text3);display:flex;gap:8px}
+.news-demo-badge{
+  font-size:11px;font-weight:600;color:var(--orange);
+  padding:3px 8px;border-radius:99px;
+  background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.2);
+  display:inline-block;margin-bottom:8px;
+}
+
+/* ==========================================
+   AJUSTES
+========================================== */
+.settings-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.settings-item:last-child{border-bottom:none}
+.settings-label{font-size:14px;font-weight:600;color:var(--text)}
+.settings-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* iOS Toggle */
+.toggle{
+  position:relative;
+  width:48px;height:28px;
+  flex-shrink:0;
+}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{
+  position:absolute;inset:0;
+  background:var(--bg3);
+  border-radius:99px;
+  cursor:pointer;
+  transition:background var(--transition);
+  border:1px solid var(--border2);
+}
+.toggle-slider::before{
+  content:'';
+  position:absolute;
+  height:22px;width:22px;
+  left:2px;top:2px;
+  border-radius:50%;
+  background:#fff;
+  transition:transform var(--transition), box-shadow var(--transition);
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle input:checked + .toggle-slider{background:var(--green2);border-color:var(--green2)}
+.toggle input:checked + .toggle-slider::before{
+  transform:translateX(20px);
+  box-shadow:0 1px 8px rgba(0,0,0,0.3);
+}
+
+.settings-btn{
+  width:100%;
+  padding:13px;
+  border-radius:var(--radius-sm);
+  font-size:14px;font-weight:600;
+  text-align:center;
+  margin-bottom:8px;
+  transition:all var(--transition);
+}
+.settings-btn:active{transform:scale(0.98)}
+.btn-danger{background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);color:var(--red)}
+.btn-primary{background:rgba(123,104,238,0.15);border:1px solid rgba(123,104,238,0.25);color:var(--accent2)}
+.btn-secondary{background:var(--card2);border:1px solid var(--border);color:var(--text2)}
+
+/* ==========================================
+   BOTTOM SHEET MODAL
+========================================== */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:100;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity var(--transition-slow);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.bottom-sheet{
+  position:fixed;
+  bottom:0;left:50%;
+  transform:translate(-50%,100%);
+  width:100%;max-width:430px;
+  background:var(--bg2);
+  border-radius:24px 24px 0 0;
+  border-top:1px solid var(--border2);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+  padding:0 0 40px;
+  z-index:101;
+  transition:transform var(--transition-slow);
+  max-height:85vh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.bottom-sheet.open{transform:translate(-50%,0)}
+.sheet-handle{
+  width:36px;height:4px;
+  border-radius:99px;
+  background:var(--border2);
+  margin:12px auto 18px;
+}
+.sheet-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px 16px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:16px;
+}
+.sheet-title{font-size:17px;font-weight:700;color:var(--text)}
+.sheet-close{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--card2);
+  font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);
+  transition:all var(--transition);
+}
+.sheet-close:active{background:var(--card);transform:scale(0.9)}
+.sheet-body{padding:0 20px}
+.sheet-field{margin-bottom:14px}
+.sheet-label{font-size:12px;font-weight:600;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em}
+.sheet-input{
+  width:100%;
+  background:var(--card2);
+  border:1px solid var(--border2);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  font-size:14px;
+  color:var(--text);
+  outline:none;
+  font-family:var(--font);
+  transition:border-color var(--transition);
+}
+.sheet-input:focus{border-color:var(--accent)}
+.sheet-history{
+  display:flex;gap:6px;margin-top:8px;
+}
+.sheet-day-dot{
+  flex:1;
+  height:32px;
+  border-radius:8px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;color:var(--text3);
+  flex-direction:column;gap:2px;
+}
+.sheet-day-dot.done{background:rgba(74,222,128,0.15);border-color:rgba(74,222,128,0.3)}
+.sheet-day-dot.done span{color:var(--green)}
+.sheet-day-dot span{font-size:14px}
+
+/* ==========================================
+   TOAST
+========================================== */
+.toast{
+  position:fixed;
+  top:20px;left:50%;
+  transform:translateX(-50%) translateY(-80px);
+  background:var(--card2);
+  border:1px solid var(--border2);
+  border-radius:var(--radius-sm);
+  padding:12px 20px;
+  font-size:13px;font-weight:600;
+  color:var(--text);
+  z-index:200;
+  transition:transform 300ms cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:8px;
+  max-width:320px;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ==========================================
+   ADD HABIT BTN
+========================================== */
+.add-habit-btn{
+  width:100%;
+  padding:12px;
+  border-radius:var(--radius-sm);
+  background:rgba(255,255,255,0.03);
+  border:1px dashed var(--border2);
+  font-size:13px;font-weight:600;
+  color:var(--text3);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:8px;
+  transition:all var(--transition);
+}
+.add-habit-btn:active{background:rgba(255,255,255,0.06);transform:scale(0.98)}
+
+/* ==========================================
+   CONFIRM DIALOG
+========================================== */
+.confirm-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.8);
+  z-index:300;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity var(--transition);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.confirm-overlay.open{opacity:1;pointer-events:all}
+.confirm-box{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:var(--radius);
+  padding:24px;
+  width:280px;
+  text-align:center;
+  transform:scale(0.9);
+  transition:transform var(--transition);
+}
+.confirm-overlay.open .confirm-box{transform:scale(1)}
+.confirm-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px}
+.confirm-msg{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.5}
+.confirm-btns{display:flex;gap:8px}
+.confirm-btn{
+  flex:1;padding:12px;border-radius:var(--radius-sm);
+  font-size:14px;font-weight:700;
+  transition:all var(--transition);
+}
+.confirm-btn:active{transform:scale(0.97)}
+.confirm-cancel{background:var(--card2);border:1px solid var(--border);color:var(--text2)}
+.confirm-ok{background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.3);color:var(--red)}
+
+/* ==========================================
+   LOADING SKELETON
+========================================== */
+.skeleton{
+  background:linear-gradient(90deg,var(--card) 0%,var(--card2) 50%,var(--card) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:8px;
+  height:14px;
+}
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+/* ==========================================
+   MISC UTILITIES
+========================================== */
+.divider{height:1px;background:var(--border);margin:16px 0}
+.hidden{display:none!important}
+.text-gold{color:var(--gold)}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.text-accent{color:var(--accent2)}
+.flex{display:flex}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-2{gap:8px}
+.mt-2{margin-top:8px}
+.mb-2{margin-bottom:8px}
+.w-full{width:100%}
+.text-xs{font-size:11px}
+.text-sm{font-size:13px}
+.font-bold{font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="phone-shell" id="app">
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time" id="statusTime">12:00</span>
+    <span>🔋</span>
+  </div>
+
+  <div class="phone-inner" id="phoneInner">
+
+    <!-- ========== HEADER ========== -->
+    <div class="header">
+      <div class="header-week" id="headerWeek">Lunes 22 de Febrero</div>
+      <div class="header-title">Buenos días <span id="headerEmoji">✨</span></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpiHoy">
+          <div class="kpi-val" id="kpiHoyVal">0/4</div>
+          <div class="kpi-label">Hoy</div>
+        </div>
+        <div class="kpi-card" id="kpiSemana">
+          <div class="kpi-val" id="kpiSemanaVal">0%</div>
+          <div class="kpi-label">Semana</div>
+        </div>
+        <div class="kpi-card" id="kpiStreak">
+          <div class="kpi-val" id="kpiStreakVal">0</div>
+          <div class="kpi-label">Días activos</div>
+        </div>
+      </div>
+
+      <div class="xp-bar-wrap">
+        <div class="xp-level-badge" id="xpLevelBadge">1</div>
+        <div class="xp-info">
+          <div class="xp-label">Nivel <span id="xpLevelLabel">1</span> — Progreso</div>
+          <div class="xp-bar">
+            <div class="xp-fill" id="xpFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="xp-text" id="xpText">0 XP</div>
+      </div>
+    </div>
+
+    <!-- ========== QUOTE CARD ========== -->
+    <div class="section">
+      <div class="quote-card">
+        <button class="quote-btn" id="quoteRefreshBtn" title="Nueva frase">↻</button>
+        <div class="quote-text" id="quoteText">Cargando frase…</div>
+        <div class="quote-author" id="quoteAuthor">—</div>
+      </div>
+    </div>
+
+    <!-- ========== AUTOMATIZACIÓN POSITIVA ========== -->
+    <div class="section">
+      <div class="section-title">⚡ Automatización positiva</div>
+      <div class="auto-card">
+        <div id="autoItems">
+          <div class="auto-item"><div class="auto-num">1</div><div class="auto-text skeleton" style="height:14px;width:80%"></div></div>
+          <div class="auto-item"><div class="auto-num">2</div><div class="auto-text skeleton" style="height:14px;width:70%"></div></div>
+          <div class="auto-item"><div class="auto-num">3</div><div class="auto-text skeleton" style="height:14px;width:85%"></div></div>
+        </div>
+        <button class="auto-refresh" id="autoRefreshBtn">Refrescar frases</button>
+      </div>
+    </div>
+
+    <!-- ========== EVANGELIO ========== -->
+    <div class="section">
+      <div class="section-title">📖 Evangelio del día</div>
+      <div class="evangelio-card">
+        <div class="evangelio-header">
+          <div class="evangelio-icon">📖</div>
+          <div class="evangelio-title-wrap">
+            <div class="evangelio-title" id="evangelioTitle">Cargando evangelio…</div>
+            <div class="evangelio-date" id="evangelioDate">—</div>
+          </div>
+        </div>
+        <div class="evangelio-status" id="evangelioStatus">Actualizando…</div>
+        <div class="evangelio-btns">
+          <a id="evangelioSourceBtn" href="#" target="_blank" class="evangelio-btn evangelio-btn-primary">🔗 Fuente oficial</a>
+          <button id="evangelioRefreshBtn" class="evangelio-btn evangelio-btn-secondary">↻ Actualizar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ÁNGELUS BANNER ========== -->
+    <div class="angelus-banner hidden" id="angelusBanner">
+      <div class="angelus-icon">🔔</div>
+      <div class="angelus-text">
+        <b>El Ángelus</b>
+        <small>Es hora de rezar el Ángelus (12:00 pm)</small>
+      </div>
+    </div>
+
+    <!-- ========== HOY ========== -->
+    <div class="section">
+      <div class="section-title">HOY
+        <button class="add-habit-btn" style="width:auto;padding:4px 10px;margin:0;font-size:11px;border-style:solid;" id="openAddHabit">+ Hábito</button>
+      </div>
+
+      <!-- Espiritual FIJO -->
+      <div class="spiritual-card">
+        <div class="spiritual-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L12 22M5 12L12 2L19 12"/></svg>
+          Hábito espiritual fijo
+        </div>
+        <div class="spiritual-name">Misa o Comunión espiritual</div>
+        <div class="segmented" id="spiritualSegmented">
+          <button class="seg-btn" data-val="misa" onclick="App.selectSpiritual('misa')">🕯 Misa</button>
+          <button class="seg-btn" data-val="comunion" onclick="App.selectSpiritual('comunion')">✝ Comunión esp.</button>
+          <button class="seg-btn" data-val="none" onclick="App.selectSpiritual('none')">○ Ninguno</button>
+        </div>
+        <div class="spiritual-check">
+          <div class="spiritual-streak">
+            Racha: <span id="spiritualStreak">0</span> días 🔥
+          </div>
+          <div id="spiritualStatus" style="font-size:12px;color:var(--text3)">Sin marcar hoy</div>
+        </div>
+      </div>
+
+      <!-- Lista de hábitos -->
+      <div class="card" style="padding:8px 16px">
+        <div id="habitList"></div>
+        <button class="add-habit-btn" id="addHabitBtnBottom">+ Agregar hábito</button>
+      </div>
+    </div>
+
+    <!-- ========== SEMANA ========== -->
+    <div class="section">
+      <div class="section-title">Semana</div>
+      <div class="card" style="padding:14px">
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+    </div>
+
+    <!-- ========== INSIGHTS ========== -->
+    <div class="section">
+      <div class="section-title">Insights</div>
+      <div class="insights-grid" id="insightsGrid">
+        <div class="insight-card">
+          <div class="insight-icon">🔥</div>
+          <div class="insight-val" id="ins1">0</div>
+          <div class="insight-label">Racha actual</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">⭐</div>
+          <div class="insight-val" id="ins2">0</div>
+          <div class="insight-label">Mejor semana</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">📅</div>
+          <div class="insight-val" id="ins3">0</div>
+          <div class="insight-label">Total checks</div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">🏆</div>
+          <div class="insight-val" id="ins4">0</div>
+          <div class="insight-label">Trofeos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TROFEOS ========== -->
+    <div class="section">
+      <div class="section-title">Trofeos</div>
+      <div class="card" style="padding:14px">
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </div>
+
+    <!-- ========== CONSUMO ========== -->
+    <div class="section">
+      <div class="section-title">Consumo semanal</div>
+      <div class="card" style="padding:14px">
+        <div class="consumo-grid" id="consumoGrid"></div>
+        <div class="consumo-summary" id="consumoSummary"></div>
+      </div>
+    </div>
+
+    <!-- ========== NOTICIAS CRIPTO ========== -->
+    <div class="section">
+      <div class="section-title">Noticias cripto
+        <button id="cryptoRetryBtn" style="font-size:11px;color:var(--accent2);font-weight:600;" onclick="App.loadCrypto()">↻ Reintentar</button>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="chips" id="cryptoChips"></div>
+        <div id="cryptoDemoMsg" class="hidden">
+          <div class="news-demo-badge">Modo demo — Sin conexión a fuente live</div>
+        </div>
+        <div id="newsList"></div>
+      </div>
+    </div>
+
+    <!-- ========== AJUSTES ========== -->
+    <div class="section">
+      <div class="section-title">Ajustes</div>
+      <div class="card" style="padding:8px 16px">
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Modo flexible</div>
+            <div class="settings-sub">Meta: 3 hábitos + 1 espiritual</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="flexToggle" onchange="App.toggleFlex(this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div>
+            <div class="settings-label">Objetivo diario libre</div>
+            <div class="settings-sub">Hábitos no espirituales</div>
+          </div>
+          <input type="number" id="dailyGoalInput" min="1" max="20"
+            style="width:50px;background:var(--card2);border:1px solid var(--border2);border-radius:8px;padding:6px;color:var(--text);text-align:center;font-family:var(--font);font-size:14px;font-weight:700"
+            onchange="App.setDailyGoal(parseInt(this.value))">
+        </div>
+        <div class="divider"></div>
+        <button class="settings-btn btn-primary" onclick="App.exportData()">📤 Exportar JSON</button>
+        <button class="settings-btn btn-secondary" onclick="document.getElementById('importInput').click()">📥 Importar JSON</button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="App.importData(event)">
+        <button class="settings-btn btn-danger" onclick="App.confirmReset()">🗑 Reset completo</button>
+      </div>
+    </div>
+
+  </div><!-- /phone-inner -->
+</div><!-- /phone-shell -->
+
+<!-- ========== BOTTOM SHEET MODAL ========== -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="App.closeSheet()"></div>
+<div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <div class="sheet-title" id="sheetTitle">Hábito</div>
+    <button class="sheet-close" onclick="App.closeSheet()">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<!-- ========== ADD HABIT SHEET ========== -->
+<div class="modal-backdrop" id="addModalBackdrop" onclick="App.closeAddSheet()"></div>
+<div class="bottom-sheet" id="addSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <div class="sheet-title">Nuevo hábito</div>
+    <button class="sheet-close" onclick="App.closeAddSheet()">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="sheet-field">
+      <div class="sheet-label">Nombre</div>
+      <input class="sheet-input" id="newHabitName" placeholder="Ej: Meditar 10 min">
+    </div>
+    <div class="sheet-field">
+      <div class="sheet-label">Tipo</div>
+      <select class="sheet-input" id="newHabitType">
+        <option value="check">Solo check</option>
+        <option value="minutes">Con meta en minutos</option>
+        <option value="km">Con meta en km</option>
+      </select>
+    </div>
+    <div class="sheet-field" id="newHabitGoalField">
+      <div class="sheet-label">Meta</div>
+      <input class="sheet-input" type="number" id="newHabitGoal" placeholder="Ej: 30">
+    </div>
+    <button class="settings-btn btn-primary" onclick="App.addHabit()" style="margin-top:8px">Agregar hábito</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🎉 <span id="toastMsg">¡Bien hecho!</span></div>
+
+<!-- CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirmTitle">¿Estás seguro?</div>
+    <div class="confirm-msg" id="confirmMsg">Esta acción no se puede deshacer.</div>
+    <div class="confirm-btns">
+      <button class="confirm-btn confirm-cancel" onclick="App.closeConfirm()">Cancelar</button>
+      <button class="confirm-btn confirm-ok" id="confirmOkBtn" onclick="App.confirmOk()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================
+   CONSTANTS
+========================================== */
+const EVANGELIO_ENDPOINT = "https://divine-glitter-d42c.fermejicano.workers.dev/";
+const EVANGELIO_CACHE_KEY = "evangelio_cache_v1";
+const EVANGELIO_REFRESH_INTERVAL = 6 * 60 * 60 * 1000;
+
+const QUOTES = [
+  {text:"La disciplina es el puente entre metas y logros.",author:"Jim Rohn"},
+  {text:"El éxito no es definitivo, el fracaso no es fatal: es el coraje de continuar lo que cuenta.",author:"Winston Churchill"},
+  {text:"Todo gran sueño comienza con un soñador. Siempre recuerda que tienes dentro de ti la fuerza, la paciencia y la pasión.",author:"Harriet Tubman"},
+  {text:"La mejor inversión que puedes hacer es en ti mismo.",author:"Warren Buffett"},
+  {text:"No cuentes los días. Haz que los días cuenten.",author:"Muhammad Ali"},
+  {text:"Las grandes obras son realizadas no con la fuerza, sino con la perseverancia.",author:"Samuel Johnson"},
+  {text:"Nunca dejes que el miedo al fracaso sea una excusa para no intentarlo.",author:"Michael Jordan"},
+  {text:"Empieza donde estás. Usa lo que tienes. Haz lo que puedas.",author:"Arthur Ashe"},
+  {text:"El camino de mil millas comienza con un solo paso.",author:"Lao Tzu"},
+  {text:"Pide a Dios lo que necesitas, trabaja como si todo dependiera de ti.",author:"San Ignacio de Loyola"},
+  {text:"La oración es el oxígeno del alma.",author:"San Juan de la Cruz"},
+  {text:"La santidad no consiste en hacer cosas extraordinarias, sino en hacer cosas ordinarias con amor extraordinario.",author:"Santa Teresa de Calcuta"},
+  {text:"Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto sino un hábito.",author:"Aristóteles"},
+  {text:"Un pequeño progreso cada día se suma a grandes resultados.",author:"Satya Nani"},
+  {text:"La constancia convierte lo difícil en hábito y el hábito en algo fácil.",author:"Thomas Fuller"},
+  {text:"El talento gana partidos, pero el trabajo en equipo y la inteligencia ganan campeonatos.",author:"Michael Jordan"},
+  {text:"Confía en el proceso. Tu tiempo llegará.",author:"Anónimo"},
+  {text:"La grandeza no es un estado innato, es el resultado de muchas pequeñas decisiones.",author:"James Clear"},
+  {text:"Si quieres algo que nunca has tenido, haz algo que nunca has hecho.",author:"Thomas Jefferson"},
+  {text:"El sacrificio de hoy es la fortaleza del mañana.",author:"Anónimo"},
+  {text:"Nunca es demasiado tarde para ser lo que podrías haber sido.",author:"George Eliot"},
+  {text:"Los hábitos son el interés compuesto de la superación personal.",author:"James Clear"},
+  {text:"Lo que el sol es para las flores, los pensamientos positivos son para el ser humano.",author:"Anónimo"},
+  {text:"Cada día trae una nueva oportunidad para mejorar.",author:"Anónimo"},
+  {text:"La fe sin obras está muerta.",author:"Santiago 2:17"},
+  {text:"Puedo hacer todo lo que me propongo con la ayuda de Cristo que me fortalece.",author:"Filipenses 4:13"},
+  {text:"No temas, yo estoy contigo.",author:"Isaías 41:10"},
+  {text:"La alegría no es el resultado de las circunstancias, sino de la actitud.",author:"Viktor Frankl"},
+  {text:"El cuerpo realiza lo que la mente concibe.",author:"George Sheehan"},
+  {text:"Cada vez que te levantas después de caer, eres más fuerte.",author:"Anónimo"},
+];
+
+const AUTO_PHRASES = [
+  "Hoy avanzo aunque no tenga ganas. La acción crea motivación.",
+  "Soy la persona que construye hábitos, no la que los rompe.",
+  "Cada check de hoy es una inversión en quién seré mañana.",
+  "Mi cuerpo y mi alma merecen cuidado constante.",
+  "No busco perfección, busco progreso consistente.",
+  "La disciplina me da libertad. El caos me la quita.",
+  "Hoy decido ser mejor que ayer, aunque sea un 1%.",
+  "Mi mente se fortalece cada vez que hago lo que debo aunque no quiera.",
+  "Soy capaz. Tengo los recursos. Voy a lograrlo.",
+  "El movimiento del cuerpo activa el movimiento del espíritu.",
+  "Confío en el proceso aunque no vea los resultados aún.",
+  "Mis hábitos reflejan mis valores más profundos.",
+  "Soy un atleta espiritual que se entrena cada día.",
+  "La constancia es mi superpoder más poderoso.",
+  "Doy gracias por este día que es nuevo y lleno de posibilidades.",
+  "El orden en mi espacio crea orden en mi mente.",
+  "Aprendo algo nuevo hoy. Mi cerebro se expande con cada libro.",
+  "Soy disciplinado porque me amo y me respeto.",
+  "La ruta del éxito está pavimentada con pequeñas victorias diarias.",
+  "Soy el arquitecto de mis días y de mi vida.",
+  "Lo espiritual da sentido a todo lo demás que hago.",
+  "Camino, corro, me muevo. Mi cuerpo es un regalo.",
+  "Soy persistente. Los obstáculos son parte del camino.",
+  "Elijo lo difícil hoy para tener lo fácil mañana.",
+  "Mi mente es un jardín: la riego con buenos pensamientos.",
+  "El podcast que escucho hoy me abre puertas que no imagino.",
+  "Soy un inversor: invierto tiempo, obtengo crecimiento.",
+  "El caos financiero se ordena con conocimiento. Aprendo cripto hoy.",
+  "Soy un hombre de fe y de acción. No uno sin el otro.",
+  "Mi mejor yo emerge de la suma de mis mejores días.",
+  "Este hábito que hoy me cuesta, mañana será mi fortaleza.",
+  "El rosario que rezo hoy es paz que llevo todo el día.",
+  "Soy mayor que mis excusas y mis pretextos.",
+  "Cada paso en la caminadora es un paso hacia mis metas.",
+  "Soy constante porque la constancia me define.",
+  "Hoy cumplo lo que ayer prometí.",
+  "Mi espíritu se nutre de la oración como mi cuerpo del ejercicio.",
+  "Soy alguien que se supera, no que se excusa.",
+  "Cada día activo construye la versión más fuerte de mí.",
+  "La gratitud es el primer hábito que practica un hombre sabio.",
+  "Mi closet ordenado refleja una mente clara.",
+  "Aprendo inglés porque me abre al mundo completo.",
+  "Soy proactivo: hago las pausas activas sin esperar.",
+  "El Ángelus me conecta con lo eterno en medio de lo cotidiano.",
+  "Soy un hombre que vale la pena ser.",
+  "La lectura de hoy es la sabiduría de mañana.",
+  "Soy capaz de construir la vida que quiero, hábito a hábito.",
+  "Confío en Dios y trabajo en mí. Esa es mi fórmula.",
+  "Este momento de esfuerzo tiene valor eterno.",
+  "Hoy es un buen día para ser mejor.",
+];
+
+const DEFAULT_HABITS = [
+  {id:"h1",name:"Lectura cultural",type:"check",goal:null,emoji:"📚"},
+  {id:"h2",name:"Caminadora 30 min",type:"minutes",goal:30,emoji:"🏃"},
+  {id:"h3",name:"Correr 5km afuera",type:"km",goal:5,emoji:"🏅"},
+  {id:"h4",name:"Oración mental",type:"check",goal:null,emoji:"🙏"},
+  {id:"h5",name:"Examen de conciencia",type:"check",goal:null,emoji:"🕯"},
+  {id:"h6",name:"Closet ordenado",type:"check",goal:null,emoji:"🗂"},
+  {id:"h7",name:"Curso Coursera",type:"check",goal:null,emoji:"💻"},
+  {id:"h8",name:"Podcast en inglés",type:"check",goal:null,emoji:"🎧"},
+  {id:"h9",name:"Noticias cripto",type:"check",goal:null,emoji:"₿"},
+  {id:"h10",name:"Rosario caminando 15 min",type:"minutes",goal:15,emoji:"📿"},
+  {id:"h11",name:"Caminar afuera 30 min",type:"minutes",goal:30,emoji:"🚶"},
+  {id:"h12",name:"Ángelus 12:00 pm",type:"check",goal:null,emoji:"🔔",tag:"angelus"},
+  {id:"h13",name:"Pausas activas trabajo",type:"check",goal:null,emoji:"⏸"},
+];
+
+const BADGES_DEF = [
+  {id:"b1",name:"Semana\nConstante",icon:"🗓",desc:"≥5 días activos en la semana"},
+  {id:"b2",name:"En\nMovimiento",icon:"🏃",desc:"≥4 actividades físicas"},
+  {id:"b3",name:"Enfoque\nTotal",icon:"🎯",desc:"Coursera+Lectura ≥4 en semana"},
+  {id:"b4",name:"Espíritu\nFuerte",icon:"✝",desc:"Espiritual ≥5 días"},
+  {id:"b5",name:"Fiel al\nÁngelus",icon:"🔔",desc:"Ángelus ≥3 veces"},
+  {id:"b6",name:"Atleta\nConsistente",icon:"💪",desc:"Ejercicio ≥5 días"},
+  {id:"b7",name:"Maestro\nCripto",icon:"₿",desc:"Noticias cripto ≥5 días"},
+  {id:"b8",name:"Orden\nMaestro",icon:"✨",desc:"Closet ≥5 días en semana"},
+  {id:"b9",name:"Bilingüe\nPro",icon:"🌐",desc:"Podcast inglés ≥4 días"},
+  {id:"b10",name:"Primera\nSemana",icon:"🥇",desc:"Primer semana usando la app"},
+  {id:"b11",name:"Racha\n7 días",icon:"🔥",desc:"7 días activos consecutivos"},
+  {id:"b12",name:"XP\nMaestro",icon:"⭐",desc:"Acumula 500 XP"},
+];
+
+const CRYPTO_MOCK = [
+  {title:"Bitcoin supera resistencia clave: análisis técnico del mercado",source:"CoinDesk",date:"Hoy",tag:"Bitcoin",url:"#"},
+  {title:"Ethereum actualiza red: qué esperar con la próxima mejora de escalabilidad",source:"The Block",date:"Ayer",tag:"Ethereum",url:"#"},
+  {title:"Nueva regulación cripto en México y Colombia genera debate regional",source:"CriptoNoticias",date:"Hace 2 días",tag:"Regulación",url:"#"},
+  {title:"El mercado cripto reporta alza del 8% semanal impulsado por institucionales",source:"Reuters Cripto",date:"Ayer",tag:"Mercado",url:"#"},
+  {title:"Argentina lidera adopción cripto en LatAm: informe 2025",source:"Cointelegraph ES",date:"Hace 3 días",tag:"LatAm",url:"#"},
+  {title:"Bitcoin rompe récord histórico en LATAM por refugio ante inflación",source:"CriptoNoticias",date:"Hoy",tag:"Bitcoin",url:"#"},
+  {title:"SEC aprueba nuevos ETFs de criptomonedas: implicaciones globales",source:"Bloomberg Cripto",date:"Hace 1 día",tag:"Regulación",url:"#"},
+  {title:"DeFi en Ethereum crece 40% en Q1: datos on-chain",source:"Messari",date:"Hace 2 días",tag:"Ethereum",url:"#"},
+  {title:"Brasil lanza CBDC con interoperabilidad cripto: impacto para la región",source:"CriptoLatam",date:"Hace 3 días",tag:"LatAm",url:"#"},
+  {title:"Altcoins lideran rally: análisis de las 10 monedas con mayor volumen",source:"CoinMarketCap",date:"Hoy",tag:"Mercado",url:"#"},
+];
+
+/* ==========================================
+   STATE
+========================================== */
+let State = {
+  habits: [],
+  checks: {},          // {dateKey: {habitId: {done, value}}}
+  spiritual: {},       // {dateKey: {selected: 'misa'|'comunion'|'none'}}
+  streaks: {},         // {habitId: number}
+  spiritualStreak: 0,
+  xp: 0,
+  level: 1,
+  badges: [],          // array of unlocked badge ids
+  flexMode: true,
+  dailyGoal: 3,
+  consumo: {},         // {dateKey: {type:'cerveza'|'whisky'|'nada', note:''}}
+  quote: null,         // {text, author, date}
+  autoFrases: null,    // {items:[...], date}
+  cryptoFilter: "Todos",
+  evangelio: null,     // cached evangelio
+  pendingConfirm: null,
+  editingHabitId: null,
+};
+
+/* ==========================================
+   STORAGE HELPERS
+========================================== */
+const S = {
+  save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} },
+  load(key, def=null){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; } },
+  saveAll(){ S.save('habits', State.habits); S.save('checks', State.checks); S.save('spiritual', State.spiritual); S.save('streaks', State.streaks); S.save('spiritualStreak', State.spiritualStreak); S.save('xp', State.xp); S.save('level', State.level); S.save('badges', State.badges); S.save('flexMode', State.flexMode); S.save('dailyGoal', State.dailyGoal); S.save('consumo', State.consumo); S.save('quote', State.quote); S.save('autoFrases', State.autoFrases); S.save('cryptoFilter', State.cryptoFilter); },
+  loadAll(){ State.habits = S.load('habits', DEFAULT_HABITS); State.checks = S.load('checks', {}); State.spiritual = S.load('spiritual', {}); State.streaks = S.load('streaks', {}); State.spiritualStreak = S.load('spiritualStreak', 0); State.xp = S.load('xp', 0); State.level = S.load('level', 1); State.badges = S.load('badges', []); State.flexMode = S.load('flexMode', true); State.dailyGoal = S.load('dailyGoal', 3); State.consumo = S.load('consumo', {}); State.quote = S.load('quote', null); State.autoFrases = S.load('autoFrases', null); State.cryptoFilter = S.load('cryptoFilter', 'Todos'); },
+};
+
+/* ==========================================
+   DATE HELPERS
+========================================== */
+const D = {
+  today(){ const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`; },
+  fmt(d){ const days=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']; const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return `${days[d.getDay()]} ${d.getDate()} de ${months[d.getMonth()]}`; },
+  fmtShort(d){ return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`; },
+  weekStart(d){ const n=new Date(d); const day=n.getDay(); const diff=n.getDate()-(day===0?6:day-1); n.setDate(diff); return n; },
+  addDays(d, n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; },
+  toKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; },
+  now(){ return new Date(); },
+};
+
+/* ==========================================
+   UI HELPERS
+========================================== */
+const UI = {
+  toast(msg, emoji='✅', dur=2500){
+    const t=document.getElementById('toast'); const m=document.getElementById('toastMsg');
+    t.querySelector('span').previousSibling && (t.childNodes[0].textContent=emoji+' ');
+    t.innerHTML = `${emoji} <span>${msg}</span>`;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), dur);
+  },
+  ripple(el, e){
+    const r=document.createElement('span'); r.classList.add('ripple');
+    const rect=el.getBoundingClientRect();
+    const size=Math.max(rect.width,rect.height);
+    r.style.cssText=`width:${size}px;height:${size}px;left:${(e.clientX||rect.left+rect.width/2)-rect.left-size/2}px;top:${(e.clientY||rect.top+rect.height/2)-rect.top-size/2}px`;
+    el.appendChild(r);
+    setTimeout(()=>r.remove(),400);
+  },
+  $$: (sel) => document.querySelectorAll(sel),
+  $: (id) => document.getElementById(id),
+};
+
+/* ==========================================
+   CORE APP
+========================================== */
+const App = {
+
+  init(){
+    S.loadAll();
+    this.updateClock();
+    setInterval(()=>this.updateClock(), 30000);
+    this.render();
+    this.initQuote();
+    this.initAuto();
+    this.initEvangelio();
+    this.initCrypto();
+    this.checkAngelus();
+    setInterval(()=>this.checkAngelus(), 60000);
+    setInterval(()=>this.refreshEvangelio(), EVANGELIO_REFRESH_INTERVAL);
+    document.getElementById('quoteRefreshBtn').onclick = ()=>this.newQuote();
+    document.getElementById('autoRefreshBtn').onclick = ()=>this.refreshAuto();
+    document.getElementById('evangelioRefreshBtn').onclick = ()=>this.refreshEvangelio(true);
+    document.getElementById('flexToggle').checked = State.flexMode;
+    document.getElementById('dailyGoalInput').value = State.dailyGoal;
+    document.getElementById('openAddHabit').onclick = ()=>this.openAddSheet();
+    document.getElementById('addHabitBtnBottom').onclick = ()=>this.openAddSheet();
+    document.getElementById('newHabitType').onchange = function(){
+      const show = this.value !== 'check';
+      document.getElementById('newHabitGoalField').style.display = show ? 'block' : 'none';
+    };
+    document.getElementById('newHabitGoalField').style.display = 'none';
+  },
+
+  updateClock(){
+    const n=new Date();
+    const h=String(n.getHours()).padStart(2,'0');
+    const m=String(n.getMinutes()).padStart(2,'0');
+    UI.$('statusTime').textContent = `${h}:${m}`;
+  },
+
+  /* === RENDER === */
+  render(){
+    this.renderHeader();
+    this.renderSpiritual();
+    this.renderHabits();
+    this.renderWeek();
+    this.renderInsights();
+    this.renderBadges();
+    this.renderConsumo();
+  },
+
+  renderHeader(){
+    const now = D.now();
+    UI.$('headerWeek').textContent = D.fmt(now);
+    const today = D.today();
+    const todayChecks = State.checks[today] || {};
+    const spiritualToday = State.spiritual[today];
+    const spiritualDone = spiritualToday && spiritualToday.selected && spiritualToday.selected !== 'none';
+
+    // Count today's checks (non-spiritual)
+    const normalDone = State.habits.filter(h => !h.tag && todayChecks[h.id]?.done).length;
+    const totalSlots = State.flexMode ? State.dailyGoal + 1 : State.habits.length + 1;
+    const todayDone = normalDone + (spiritualDone ? 1 : 0);
+
+    UI.$('kpiHoyVal').textContent = `${todayDone}/${State.flexMode ? State.dailyGoal + 1 : State.habits.length + 1}`;
+    UI.$('kpiHoyVal').parentElement.classList.toggle('active', todayDone >= totalSlots);
+
+    // Weekly %
+    const ws = D.weekStart(D.now());
+    let totalPossible = 0, totalDone = 0, activeDays = 0;
+    for(let i=0;i<7;i++){
+      const d = D.addDays(ws, i);
+      const key = D.toKey(d);
+      if(key > today) continue;
+      const dc = State.checks[key] || {};
+      const sp = State.spiritual[key];
+      const spDone = sp && sp.selected && sp.selected !== 'none';
+      if(State.flexMode){
+        const normalChecks = State.habits.filter(h => !h.tag && dc[h.id]?.done).length;
+        const validNormal = Math.min(normalChecks, State.dailyGoal);
+        totalPossible += State.dailyGoal + 1;
+        totalDone += validNormal + (spDone ? 1 : 0);
+      } else {
+        totalPossible += State.habits.length + 1;
+        totalDone += State.habits.filter(h => !h.tag && dc[h.id]?.done).length + (spDone ? 1 : 0);
+      }
+      const dayDone = State.habits.some(h => dc[h.id]?.done) || spDone;
+      if(dayDone) activeDays++;
+    }
+    const pct = totalPossible > 0 ? Math.round((totalDone / totalPossible) * 100) : 0;
+    UI.$('kpiSemanaVal').textContent = `${pct}%`;
+    UI.$('kpiStreakVal').textContent = activeDays;
+
+    // XP / Level
+    const lvl = Math.floor(State.xp / 100) + 1;
+    const xpInLevel = State.xp % 100;
+    State.level = lvl;
+    UI.$('xpLevelBadge').textContent = lvl;
+    UI.$('xpLevelLabel').textContent = lvl;
+    UI.$('xpFill').style.width = `${xpInLevel}%`;
+    UI.$('xpText').textContent = `${State.xp} XP`;
+
+    // Emoji greeting
+    const h = D.now().getHours();
+    UI.$('headerEmoji').textContent = h < 12 ? '🌅' : h < 18 ? '☀️' : '🌙';
+  },
+
+  renderSpiritual(){
+    const today = D.today();
+    const sp = State.spiritual[today] || {selected:'none'};
+    const selected = sp.selected || 'none';
+    document.querySelectorAll('#spiritualSegmented .seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.val === selected);
+    });
+    const isDone = selected !== 'none';
+    UI.$('spiritualStatus').textContent = isDone ? (selected === 'misa' ? '✅ Misa registrada' : '✅ Comunión espiritual') : 'Sin marcar hoy';
+    UI.$('spiritualStatus').style.color = isDone ? 'var(--green)' : 'var(--text3)';
+    UI.$('spiritualStreak').textContent = this.calcSpiritualStreak();
+  },
+
+  calcSpiritualStreak(){
+    let streak = 0;
+    const today = D.today();
+    let d = D.now();
+    while(true){
+      const key = D.toKey(d);
+      if(key > today){ d = D.addDays(d, -1); continue; }
+      const sp = State.spiritual[key];
+      if(sp && sp.selected && sp.selected !== 'none') streak++;
+      else break;
+      d = D.addDays(d, -1);
+    }
+    return streak;
+  },
+
+  selectSpiritual(val){
+    const today = D.today();
+    const prev = State.spiritual[today]?.selected || 'none';
+    if(!State.spiritual[today]) State.spiritual[today] = {};
+    State.spiritual[today].selected = val;
+    S.save('spiritual', State.spiritual);
+    if(val !== 'none' && prev === 'none'){
+      State.xp += 15; S.save('xp', State.xp);
+      UI.toast('¡Bien! Hábito espiritual completado 🙏', '✝');
+    } else if(val === 'none' && prev !== 'none'){
+      State.xp = Math.max(0, State.xp - 15); S.save('xp', State.xp);
+    }
+    this.checkBadges();
+    this.render();
+  },
+
+  renderHabits(){
+    const today = D.today();
+    const todayChecks = State.checks[today] || {};
+    const list = document.getElementById('habitList');
+    list.innerHTML = '';
+    State.habits.forEach(h => {
+      const done = todayChecks[h.id]?.done || false;
+      const val = todayChecks[h.id]?.value || 0;
+      const streak = this.calcHabitStreak(h.id);
+      const div = document.createElement('div');
+      div.className = 'habit-item';
+      div.setAttribute('data-id', h.id);
+
+      const pctFill = h.goal ? Math.min(100, Math.round((val / h.goal)*100)) : 0;
+      const progressHTML = h.goal ? `
+        <div class="habit-progress">
+          <div class="habit-progress-fill" style="width:${pctFill}%"></div>
+        </div>` : '';
+      const metaText = h.goal
+        ? (h.type === 'km' ? `${val}/${h.goal} km` : `${val}/${h.goal} min`)
+        : '';
+      const tagHTML = h.tag === 'angelus' ? `<span style="color:var(--gold);font-size:10px;font-weight:600">12:00 pm</span>` : '';
+
+      div.innerHTML = `
+        <div class="habit-check ${done?'done':''}" onclick="App.toggleHabit('${h.id}',event)">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="habit-info">
+          <div class="habit-name">${h.emoji||''} ${h.name}</div>
+          <div class="habit-meta">
+            ${metaText ? `<span>${metaText}</span>` : ''}
+            ${tagHTML}
+            ${streak > 1 ? `<span class="habit-streak">🔥 ${streak}</span>` : ''}
+          </div>
+          ${progressHTML}
+        </div>
+        <div class="habit-arrow">›</div>`;
+      div.querySelector('.habit-arrow').onclick = (e) => { e.stopPropagation(); this.openSheet(h.id); };
+      if(done) div.style.opacity = '0.75';
+      list.appendChild(div);
+    });
+  },
+
+  calcHabitStreak(habitId){
+    let streak = 0;
+    const today = D.today();
+    let d = D.now();
+    while(true){
+      const key = D.toKey(d);
+      if(key > today){ d = D.addDays(d, -1); continue; }
+      const dc = State.checks[key] || {};
+      if(dc[habitId]?.done) streak++;
+      else break;
+      d = D.addDays(d, -1);
+    }
+    return streak;
+  },
+
+  toggleHabit(id, e){
+    e && UI.ripple(e.currentTarget, e);
+    const today = D.today();
+    if(!State.checks[today]) State.checks[today] = {};
+    const was = State.checks[today][id]?.done || false;
+    if(!State.checks[today][id]) State.checks[today][id] = {};
+
+    // If habit has goal, open value sheet
+    const habit = State.habits.find(h=>h.id===id);
+    if(habit && habit.goal && !was){
+      this.openValueInput(id);
+      return;
+    }
+
+    State.checks[today][id].done = !was;
+    S.save('checks', State.checks);
+    if(!was){
+      const isExtra = this.isExtraHabit(id, today);
+      const xpGain = isExtra ? 5 : 10;
+      State.xp += xpGain; S.save('xp', State.xp);
+      UI.toast(isExtra ? `+${xpGain} XP extra` : `+${xpGain} XP`, '🎉');
+    } else {
+      State.xp = Math.max(0, State.xp - 10); S.save('xp', State.xp);
+    }
+    this.checkBadges();
+    this.render();
+  },
+
+  isExtraHabit(id, today){
+    if(!State.flexMode) return false;
+    const dc = State.checks[today] || {};
+    const normalDoneCount = State.habits.filter(h => !h.tag && dc[h.id]?.done && h.id !== id).length;
+    return normalDoneCount >= State.dailyGoal;
+  },
+
+  openValueInput(id){
+    const habit = State.habits.find(h=>h.id===id);
+    const today = D.today();
+    const cur = State.checks[today]?.[id]?.value || 0;
+    const unit = habit.type === 'km' ? 'km' : 'min';
+    const title = document.getElementById('sheetTitle');
+    const body = document.getElementById('sheetBody');
+    title.textContent = `${habit.emoji||''} ${habit.name}`;
+    body.innerHTML = `
+      <div class="sheet-field">
+        <div class="sheet-label">¿Cuánto ${unit} lograste hoy?</div>
+        <input class="sheet-input" type="number" id="valueInput" value="${cur}" min="0" max="${habit.goal*3}" placeholder="0" autofocus>
+      </div>
+      <button class="settings-btn btn-primary" onclick="App.saveHabitValue('${id}')">Guardar</button>`;
+    this.openSheet(null, false);
+  },
+
+  saveHabitValue(id){
+    const val = parseFloat(document.getElementById('valueInput').value) || 0;
+    const habit = State.habits.find(h=>h.id===id);
+    const today = D.today();
+    if(!State.checks[today]) State.checks[today] = {};
+    if(!State.checks[today][id]) State.checks[today][id] = {};
+    State.checks[today][id].value = val;
+    State.checks[today][id].done = val > 0;
+    S.save('checks', State.checks);
+    if(val > 0){ State.xp += 10; S.save('xp', State.xp); }
+    this.closeSheet();
+    this.checkBadges();
+    this.render();
+    UI.toast(`${val} ${habit.type === 'km' ? 'km' : 'min'} registrado`, '✅');
+  },
+
+  renderWeek(){
+    const ws = D.weekStart(D.now());
+    const today = D.today();
+    const grid = document.getElementById('weekGrid');
+    grid.innerHTML = '';
+    const dayNames = ['L','M','X','J','V','S','D'];
+    for(let i=0;i<7;i++){
+      const d = D.addDays(ws, i);
+      const key = D.toKey(d);
+      const isToday = key === today;
+      const isFuture = key > today;
+      const dc = State.checks[key] || {};
+      const sp = State.spiritual[key];
+      const spDone = sp && sp.selected && sp.selected !== 'none';
+      const normalDone = State.habits.filter(h => !h.tag && dc[h.id]?.done).length;
+      const isCompleted = !isFuture && (normalDone >= (State.flexMode ? State.dailyGoal : State.habits.length) && spDone);
+
+      const cell = document.createElement('div');
+      cell.className = `day-cell ${isToday?'today':''} ${isCompleted?'completed':''}`;
+
+      // dots
+      const dots = [];
+      if(!isFuture){
+        State.habits.slice(0,6).forEach(h => {
+          const done = dc[h.id]?.done;
+          dots.push(`<div class="day-dot ${done?'done':''}"></div>`);
+        });
+        if(spDone) dots.push(`<div class="day-dot spiritual"></div>`);
+      }
+
+      cell.innerHTML = `
+        <div class="day-name">${dayNames[i]}</div>
+        <div class="day-num" style="${isFuture?'opacity:0.3':''}">${d.getDate()}</div>
+        <div class="day-dots">${dots.join('')}</div>`;
+      grid.appendChild(cell);
+    }
+  },
+
+  renderInsights(){
+    // Streak
+    let streak = 0, d = D.now();
+    while(true){
+      const key = D.toKey(d);
+      if(key > D.today()){ d = D.addDays(d,-1); continue; }
+      const dc = State.checks[key]||{};
+      const sp = State.spiritual[key];
+      const active = State.habits.some(h=>dc[h.id]?.done) || (sp&&sp.selected&&sp.selected!=='none');
+      if(active) streak++; else break;
+      d = D.addDays(d,-1);
+    }
+    UI.$('ins1').textContent = streak;
+    // Best week (simplify: use current week %)
+    const ws = D.weekStart(D.now());
+    let wd=0;
+    for(let i=0;i<7;i++){
+      const key=D.toKey(D.addDays(ws,i));
+      const dc=State.checks[key]||{};
+      const sp=State.spiritual[key];
+      const active=State.habits.some(h=>dc[h.id]?.done)||(sp&&sp.selected&&sp.selected!=='none');
+      if(active) wd++;
+    }
+    UI.$('ins2').textContent = wd + ' días';
+    // Total checks
+    let total = 0;
+    Object.values(State.checks).forEach(dc => {
+      Object.values(dc).forEach(v => { if(v.done) total++; });
+    });
+    UI.$('ins3').textContent = total;
+    UI.$('ins4').textContent = State.badges.length;
+  },
+
+  renderBadges(){
+    const grid = document.getElementById('badgesGrid');
+    grid.innerHTML = '';
+    BADGES_DEF.forEach(b => {
+      const unlocked = State.badges.includes(b.id);
+      const div = document.createElement('div');
+      div.className = `badge ${unlocked?'unlocked':''}`;
+      div.title = b.desc;
+      div.innerHTML = `<div class="badge-icon">${b.icon}</div><div class="badge-name">${b.name}</div>`;
+      grid.appendChild(div);
+    });
+  },
+
+  checkBadges(){
+    const ws = D.weekStart(D.now());
+    const today = D.today();
+    let activeDays=0, physicalDays=0, focusDays=0, spiritDays=0, angelusDays=0, exerciseDays=0, cryptoDays=0, closetDays=0, podcastDays=0;
+    for(let i=0;i<7;i++){
+      const key=D.toKey(D.addDays(ws,i));
+      if(key>today) continue;
+      const dc=State.checks[key]||{};
+      const sp=State.spiritual[key];
+      const spDone=sp&&sp.selected&&sp.selected!=='none';
+      const hasActivity=State.habits.some(h=>dc[h.id]?.done)||spDone;
+      if(hasActivity) activeDays++;
+      const h2=State.habits.find(h=>h.id==='h2');const h3=State.habits.find(h=>h.id==='h3');
+      const h10=State.habits.find(h=>h.id==='h10');const h11=State.habits.find(h=>h.id==='h11');
+      if([h2,h3,h10,h11].some(h=>h&&dc[h.id]?.done)) physicalDays++;
+      const h7=State.habits.find(h=>h.id==='h7');const h1=State.habits.find(h=>h.id==='h1');
+      if([h7,h1].some(h=>h&&dc[h.id]?.done)) focusDays++;
+      if(spDone) spiritDays++;
+      const h12=State.habits.find(h=>h.id==='h12');
+      if(h12&&dc[h12.id]?.done) angelusDays++;
+      if([h2,h3].some(h=>h&&dc[h.id]?.done)) exerciseDays++;
+      const h9=State.habits.find(h=>h.id==='h9');
+      if(h9&&dc[h9.id]?.done) cryptoDays++;
+      const h6=State.habits.find(h=>h.id==='h6');
+      if(h6&&dc[h6.id]?.done) closetDays++;
+      const h8=State.habits.find(h=>h.id==='h8');
+      if(h8&&dc[h8.id]?.done) podcastDays++;
+    }
+    const candidates = [
+      {id:'b1',cond:activeDays>=5},
+      {id:'b2',cond:physicalDays>=4},
+      {id:'b3',cond:focusDays>=4},
+      {id:'b4',cond:spiritDays>=5},
+      {id:'b5',cond:angelusDays>=3},
+      {id:'b6',cond:exerciseDays>=5},
+      {id:'b7',cond:cryptoDays>=5},
+      {id:'b8',cond:closetDays>=5},
+      {id:'b9',cond:podcastDays>=4},
+      {id:'b10',cond:true}, // First week
+      {id:'b11',cond:this.calcSpiritualStreak()>=7||this.calcHabitStreak('h1')>=7},
+      {id:'b12',cond:State.xp>=500},
+    ];
+    let newUnlocked = false;
+    candidates.forEach(c => {
+      if(c.cond && !State.badges.includes(c.id)){
+        State.badges.push(c.id);
+        newUnlocked = true;
+        const bDef = BADGES_DEF.find(b=>b.id===c.id);
+        setTimeout(()=>UI.toast(`¡Trofeo desbloqueado: ${bDef?.name.replace('\n',' ')}!`, bDef?.icon||'🏆', 3000), 500);
+      }
+    });
+    if(newUnlocked) S.save('badges', State.badges);
+  },
+
+  renderConsumo(){
+    const ws = D.weekStart(D.now());
+    const today = D.today();
+    const grid = document.getElementById('consumoGrid');
+    grid.innerHTML = '';
+    const dayNames = ['L','M','X','J','V','S','D'];
+    let cBeer=0,cWhisky=0,cNada=0;
+    for(let i=0;i<7;i++){
+      const d=D.addDays(ws,i);
+      const key=D.toKey(d);
+      const isFuture=key>today;
+      const cur=State.consumo[key]?.type||'';
+      if(cur==='cerveza') cBeer++;
+      else if(cur==='whisky') cWhisky++;
+      else if(cur==='nada') cNada++;
+      const cell=document.createElement('div');
+      cell.className='consumo-day';
+      cell.innerHTML=`<div class="consumo-day-label">${dayNames[i]}</div><div class="consumo-btns">
+        <div class="consumo-btn ${cur==='cerveza'?'active-cerveza':''}" title="Cerveza" onclick="App.setConsumo('${key}','cerveza')" style="${isFuture?'opacity:0.3;pointer-events:none':''}">🍺</div>
+        <div class="consumo-btn ${cur==='whisky'?'active-whisky':''}" title="Whisky" onclick="App.setConsumo('${key}','whisky')" style="${isFuture?'opacity:0.3;pointer-events:none':''}">🥃</div>
+        <div class="consumo-btn ${cur==='nada'?'active-nada':''}" title="Nada" onclick="App.setConsumo('${key}','nada')" style="${isFuture?'opacity:0.3;pointer-events:none':''}">✓</div>
+      </div>`;
+      grid.appendChild(cell);
+    }
+    document.getElementById('consumoSummary').innerHTML=`
+      <div class="consumo-sum-item"><div class="consumo-sum-val" style="color:var(--orange)">${cBeer}</div><div class="consumo-sum-label">🍺 Cerveza</div></div>
+      <div class="consumo-sum-item"><div class="consumo-sum-val" style="color:var(--gold)">${cWhisky}</div><div class="consumo-sum-label">🥃 Whisky</div></div>
+      <div class="consumo-sum-item"><div class="consumo-sum-val" style="color:var(--green)">${cNada}</div><div class="consumo-sum-label">✓ Sin alcohol</div></div>`;
+  },
+
+  setConsumo(key, type){
+    if(!State.consumo[key]) State.consumo[key]={};
+    State.consumo[key].type = State.consumo[key].type === type ? '' : type;
+    S.save('consumo', State.consumo);
+    this.renderConsumo();
+  },
+
+  /* === QUOTE === */
+  initQuote(){
+    const today = D.today();
+    if(State.quote && State.quote.date === today){
+      this.showQuote(State.quote);
+    } else {
+      this.pickQuote();
+    }
+  },
+  pickQuote(){
+    const today = D.today();
+    const idx = Math.floor(Math.random() * QUOTES.length);
+    const q = {...QUOTES[idx], date: today};
+    State.quote = q; S.save('quote', q);
+    this.showQuote(q);
+  },
+  newQuote(){
+    const cur = State.quote;
+    let q;
+    do { q = QUOTES[Math.floor(Math.random()*QUOTES.length)]; } while(q.text === cur?.text && QUOTES.length > 1);
+    const today = D.today();
+    State.quote = {...q, date: today}; S.save('quote', State.quote);
+    this.showQuote(State.quote);
+  },
+  showQuote(q){
+    document.getElementById('quoteText').textContent = `"${q.text}"`;
+    document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+  },
+
+  /* === AUTO FRASES === */
+  initAuto(){
+    const today = D.today();
+    if(State.autoFrases && State.autoFrases.date === today){
+      this.showAuto(State.autoFrases.items);
+    } else {
+      this.pickAuto();
+    }
+  },
+  pickAuto(){
+    const today = D.today();
+    const shuffled = [...AUTO_PHRASES].sort(()=>Math.random()-0.5);
+    const items = shuffled.slice(0,3);
+    State.autoFrases = {items, date: today}; S.save('autoFrases', State.autoFrases);
+    this.showAuto(items);
+  },
+  refreshAuto(){
+    const old = State.autoFrases?.items || [];
+    let items;
+    do {
+      const shuffled = [...AUTO_PHRASES].sort(()=>Math.random()-0.5);
+      items = shuffled.slice(0,3);
+    } while(items[0] === old[0]);
+    const today = D.today();
+    State.autoFrases = {items, date: today}; S.save('autoFrases', State.autoFrases);
+    this.showAuto(items);
+  },
+  showAuto(items){
+    const container = document.getElementById('autoItems');
+    container.innerHTML = items.map((txt, i) =>
+      `<div class="auto-item"><div class="auto-num">${i+1}</div><div class="auto-text">${txt}</div></div>`
+    ).join('');
+  },
+
+  /* === EVANGELIO === */
+  initEvangelio(){
+    const cache = S.load(EVANGELIO_CACHE_KEY);
+    if(cache && cache.data){
+      this.showEvangelio(cache.data, cache.fetchedAt, false);
+    }
+    this.fetchEvangelio();
+  },
+  async fetchEvangelio(){
+    try{
+      const res = await fetch(EVANGELIO_ENDPOINT, {cache:'no-store'});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      if(data.success){
+        const now = new Date().toISOString();
+        S.save(EVANGELIO_CACHE_KEY, {data, fetchedAt: now});
+        this.showEvangelio(data, now, true);
+      } else throw new Error('API error');
+    }catch(e){
+      const cache = S.load(EVANGELIO_CACHE_KEY);
+      const status = document.getElementById('evangelioStatus');
+      if(cache) status.textContent = 'Usando caché guardado (sin conexión)';
+      else { status.textContent = 'No se pudo cargar el evangelio'; status.classList.add('error'); }
+    }
+  },
+  showEvangelio(data, fetchedAt, fresh){
+    const title = document.getElementById('evangelioTitle');
+    const date = document.getElementById('evangelioDate');
+    const status = document.getElementById('evangelioStatus');
+    const srcBtn = document.getElementById('evangelioSourceBtn');
+    title.textContent = data.title || 'Evangelio del día';
+    try{
+      const dt = new Date(fetchedAt||data.fetched_at);
+      date.textContent = `Actualizado: ${dt.toLocaleDateString('es-MX',{weekday:'long',month:'long',day:'numeric'})} ${dt.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}`;
+    }catch(e){ date.textContent = ''; }
+    status.textContent = fresh ? '✅ Actualizado correctamente' : (fetchedAt ? 'Cargado desde caché' : 'Cargando…');
+    status.classList.remove('error');
+    if(data.source) srcBtn.href = data.source;
+  },
+  refreshEvangelio(showFeedback=false){
+    if(showFeedback) UI.toast('Actualizando evangelio…', '📖');
+    document.getElementById('evangelioStatus').textContent = 'Actualizando…';
+    this.fetchEvangelio();
+  },
+
+  /* === ÁNGELUS BANNER === */
+  checkAngelus(){
+    const now = D.now();
+    const h=now.getHours(),m=now.getMinutes();
+    const inWindow = (h===11&&m>=45)||(h===12&&m<=30);
+    const today = D.today();
+    const angelusHabit = State.habits.find(h=>h.tag==='angelus');
+    const alreadyDone = angelusHabit && State.checks[today]?.[angelusHabit.id]?.done;
+    const banner = document.getElementById('angelusBanner');
+    if(inWindow && !alreadyDone) banner.classList.remove('hidden');
+    else banner.classList.add('hidden');
+  },
+
+  /* === CRYPTO === */
+  initCrypto(){
+    this.renderCryptoChips();
+    this.loadCrypto();
+  },
+  renderCryptoChips(){
+    const filters = ['Todos','Bitcoin','Ethereum','Regulación','Mercado','LatAm'];
+    const chips = document.getElementById('cryptoChips');
+    chips.innerHTML = filters.map(f=>
+      `<div class="chip ${State.cryptoFilter===f?'active':''}" onclick="App.setCryptoFilter('${f}')">${f}</div>`
+    ).join('');
+  },
+  setCryptoFilter(f){
+    State.cryptoFilter = f; S.save('cryptoFilter', f);
+    this.renderCryptoChips();
+    this.renderNews(CRYPTO_MOCK);
+  },
+  async loadCrypto(){
+    // Attempt live fetch (will usually fail due to CORS)
+    try{
+      const res = await Promise.race([
+        fetch('https://cryptopanic.com/api/v1/posts/?auth_token=demo&public=true&kind=news', {mode:'cors'}),
+        new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),3000))
+      ]);
+      if(!res.ok) throw new Error('fail');
+      const data = await res.json();
+      const news = (data.results||[]).slice(0,10).map(item=>({
+        title: item.title,
+        source: item.source?.title||'Cripto',
+        date: new Date(item.created_at).toLocaleDateString('es-MX'),
+        tag: 'Bitcoin',
+        url: item.url||'#',
+      }));
+      if(news.length > 0){
+        document.getElementById('cryptoDemoMsg').classList.add('hidden');
+        this.renderNews(news);
+        return;
+      }
+    }catch(e){}
+    // Demo fallback
+    document.getElementById('cryptoDemoMsg').classList.remove('hidden');
+    this.renderNews(CRYPTO_MOCK);
+  },
+  renderNews(news){
+    const filter = State.cryptoFilter;
+    const filtered = filter === 'Todos' ? news : news.filter(n=>n.tag===filter);
+    const list = document.getElementById('newsList');
+    if(filtered.length === 0){
+      list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">Sin noticias para este filtro</div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(n=>`
+      <div class="news-item" onclick="window.open('${n.url}','_blank')">
+        <div class="news-tag">${n.tag}</div>
+        <div class="news-title">${n.title}</div>
+        <div class="news-meta"><span>${n.source}</span><span>•</span><span>${n.date}</span></div>
+      </div>`).join('');
+  },
+
+  /* === BOTTOM SHEET === */
+  openSheet(id, setupContent=true){
+    if(setupContent && id){
+      const habit = State.habits.find(h=>h.id===id);
+      if(!habit) return;
+      State.editingHabitId = id;
+      document.getElementById('sheetTitle').textContent = `${habit.emoji||''} ${habit.name}`;
+      const today = D.today();
+      const streak = this.calcHabitStreak(id);
+      // Week history
+      const ws = D.weekStart(D.now());
+      const dayNames=['L','M','X','J','V','S','D'];
+      const history = Array.from({length:7},(_,i)=>{
+        const d=D.addDays(ws,i);
+        const key=D.toKey(d);
+        const dc=State.checks[key]||{};
+        return {day:dayNames[i], done:dc[id]?.done, val:dc[id]?.value};
+      });
+      const histHTML = history.map((h,i)=>`
+        <div class="sheet-day-dot ${h.done?'done':''}">
+          <span style="font-size:9px;font-weight:700;color:var(--text3)">${h.day}</span>
+          <span>${h.done?'✓':'–'}</span>
+        </div>`).join('');
+
+      document.getElementById('sheetBody').innerHTML = `
+        <div class="sheet-field">
+          <div class="sheet-label">Nombre</div>
+          <input class="sheet-input" id="editHabitName" value="${habit.name}">
+        </div>
+        ${habit.goal ? `<div class="sheet-field">
+          <div class="sheet-label">Meta (${habit.type === 'km' ? 'km' : 'min'})</div>
+          <input class="sheet-input" type="number" id="editHabitGoal" value="${habit.goal}">
+        </div>` : ''}
+        <div class="sheet-field">
+          <div class="sheet-label" style="margin-bottom:8px">Historial esta semana</div>
+          <div class="sheet-history">${histHTML}</div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;padding:10px 0;color:var(--gold);font-size:13px;font-weight:600">
+          🔥 Racha actual: ${streak} días
+        </div>
+        <button class="settings-btn btn-primary" onclick="App.saveHabitEdit('${id}')" style="margin-top:8px">Guardar cambios</button>
+        <button class="settings-btn btn-danger" onclick="App.confirmDeleteHabit('${id}')">Eliminar hábito</button>`;
+    }
+    document.getElementById('modalBackdrop').classList.add('open');
+    document.getElementById('bottomSheet').classList.add('open');
+  },
+  closeSheet(){
+    document.getElementById('modalBackdrop').classList.remove('open');
+    document.getElementById('bottomSheet').classList.remove('open');
+    State.editingHabitId = null;
+  },
+  saveHabitEdit(id){
+    const habit = State.habits.find(h=>h.id===id);
+    if(!habit) return;
+    const nameEl = document.getElementById('editHabitName');
+    const goalEl = document.getElementById('editHabitGoal');
+    if(nameEl) habit.name = nameEl.value.trim() || habit.name;
+    if(goalEl) habit.goal = parseFloat(goalEl.value) || habit.goal;
+    S.save('habits', State.habits);
+    this.closeSheet();
+    this.render();
+    UI.toast('Hábito actualizado', '✅');
+  },
+  confirmDeleteHabit(id){
+    this.closeSheet();
+    const habit = State.habits.find(h=>h.id===id);
+    this.showConfirm(`Eliminar "${habit?.name}"`, 'Se borrará el hábito y todo su historial.', ()=>{
+      State.habits = State.habits.filter(h=>h.id!==id);
+      S.save('habits', State.habits);
+      this.render();
+      UI.toast('Hábito eliminado', '🗑');
+    });
+  },
+
+  /* === ADD HABIT === */
+  openAddSheet(){
+    document.getElementById('addModalBackdrop').classList.add('open');
+    document.getElementById('addSheet').classList.add('open');
+    document.getElementById('newHabitName').value = '';
+    document.getElementById('newHabitGoal').value = '';
+    document.getElementById('newHabitType').value = 'check';
+    document.getElementById('newHabitGoalField').style.display = 'none';
+  },
+  closeAddSheet(){
+    document.getElementById('addModalBackdrop').classList.remove('open');
+    document.getElementById('addSheet').classList.remove('open');
+  },
+  addHabit(){
+    const name = document.getElementById('newHabitName').value.trim();
+    if(!name){ UI.toast('Escribe un nombre', '⚠️'); return; }
+    const type = document.getElementById('newHabitType').value;
+    const goal = type !== 'check' ? parseFloat(document.getElementById('newHabitGoal').value)||null : null;
+    const emojis = ['🌟','💡','🎯','🌿','📌','🔷','⚡','🎖'];
+    const newH = {
+      id: 'h' + Date.now(),
+      name,
+      type: type === 'check' ? 'check' : type,
+      goal,
+      emoji: emojis[Math.floor(Math.random()*emojis.length)],
+    };
+    State.habits.push(newH);
+    S.save('habits', State.habits);
+    this.closeAddSheet();
+    this.render();
+    UI.toast(`"${name}" agregado`, '✅');
+  },
+
+  /* === SETTINGS === */
+  toggleFlex(val){
+    State.flexMode = val; S.save('flexMode', val);
+    this.render();
+    UI.toast(val ? 'Modo flexible activado' : 'Modo completo activado', '⚙️');
+  },
+  setDailyGoal(n){
+    if(isNaN(n) || n < 1) return;
+    State.dailyGoal = n; S.save('dailyGoal', n);
+    this.render();
+  },
+
+  /* === EXPORT / IMPORT === */
+  exportData(){
+    const data = {habits:State.habits,checks:State.checks,spiritual:State.spiritual,xp:State.xp,badges:State.badges,consumo:State.consumo,version:'1.0'};
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=`habitos_backup_${D.today()}.json`; a.click();
+    URL.revokeObjectURL(url);
+    UI.toast('Backup exportado', '📤');
+  },
+  importData(e){
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try{
+        const data = JSON.parse(ev.target.result);
+        if(data.habits) State.habits = data.habits;
+        if(data.checks) State.checks = data.checks;
+        if(data.spiritual) State.spiritual = data.spiritual;
+        if(data.xp != null) State.xp = data.xp;
+        if(data.badges) State.badges = data.badges;
+        if(data.consumo) State.consumo = data.consumo;
+        S.saveAll();
+        this.render();
+        UI.toast('Datos importados correctamente', '📥');
+      }catch(err){ UI.toast('Error al importar archivo', '❌'); }
+    };
+    reader.readAsText(file);
+  },
+
+  /* === RESET === */
+  confirmReset(){
+    this.showConfirm('¿Resetear todo?', 'Se borrarán todos tus datos, hábitos, XP y trofeos. No hay vuelta atrás.', ()=>{
+      localStorage.clear();
+      location.reload();
+    });
+  },
+
+  /* === CONFIRM DIALOG === */
+  showConfirm(title, msg, onOk){
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMsg').textContent = msg;
+    State.pendingConfirm = onOk;
+    document.getElementById('confirmOverlay').classList.add('open');
+  },
+  closeConfirm(){
+    document.getElementById('confirmOverlay').classList.remove('open');
+    State.pendingConfirm = null;
+  },
+  confirmOk(){
+    if(State.pendingConfirm) State.pendingConfirm();
+    this.closeConfirm();
+  },
+};
+
+/* ==========================================
+   START
+========================================== */
+window.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+
+<!--
+===========================================
+📱 INSTRUCCIONES DE PUBLICACIÓN Y USO
+===========================================
+
+## 1. PUBLICAR EN GITHUB PAGES
+
+1. Crea un repositorio en github.com (ej: "mis-habitos")
+2. Sube este archivo como "index.html" en la rama main
+3. Ve a Settings > Pages > Source: "main branch / root"
+4. Espera 1-2 minutos y accede a: https://tu-usuario.github.io/mis-habitos/
+
+Opción rápida con GitHub CLI:
+  git init
+  git add index.html
+  git commit -m "Mi app de hábitos"
+  gh repo create mis-habitos --public --push
+
+## 2. AGREGAR A PANTALLA DE INICIO EN IPHONE
+
+1. Abre Safari en tu iPhone (no Chrome, debe ser Safari)
+2. Ve a tu URL de GitHub Pages
+3. Toca el botón de compartir (cuadrado con flecha hacia arriba)
+4. Scroll hacia abajo y toca "Añadir a pantalla de inicio"
+5. Ponle el nombre que quieras y toca "Añadir"
+6. Aparecerá como app en tu pantalla de inicio
+7. Al abrirla desde ahí, se muestra en pantalla completa sin barra de Safari ✨
+
+## 3. ARQUITECTURA DEL CÓDIGO
+
+- CONSTANTS: Datos estáticos (hábitos por defecto, frases, badges, mock cripto)
+- State: Estado global de la app en memoria
+- S (Storage): Helpers para leer/escribir localStorage
+- D (Date): Helpers de fechas y formateo
+- UI: Helpers de interfaz (toast, ripple)
+- App: Controlador principal con métodos:
+  - init() / render() / renderHeader() / renderHabits()
+  - renderWeek() / renderInsights() / renderBadges() / renderConsumo()
+  - toggleHabit() / selectSpiritual() / setConsumo()
+  - initQuote() / initAuto() / initEvangelio() / initCrypto()
+  - openSheet() / closeSheet() / addHabit()
+  - exportData() / importData() / confirmReset()
+
+## 4. PERSONALIZACIÓN RÁPIDA
+
+- Cambiar frases: edita el array QUOTES (línea ~82) y AUTO_PHRASES (línea ~115)
+- Cambiar hábitos por defecto: edita DEFAULT_HABITS (línea ~155)
+- Cambiar colores: edita las variables CSS en :root (línea ~14)
+- Evangelio endpoint: constante EVANGELIO_ENDPOINT al inicio del JS
+
+===========================================
+-->
+</body>
+</html>
